@@ -3,12 +3,12 @@
 Track every milestone exit gate here during the mandatory 5-minute shutdown ritual before `git push`.
 
 ## Milestone 0: Repo & Colab Bootstrap (Night 1 - Dec 26)
-- [ ] Public GitHub repo `opspulse-medallion-lakehouse` created (MIT license) and cloned locally
-- [ ] Fresh Google Drive folder `opspulse_lakehouse` created and mounted in Colab
-- [ ] `requirements.txt`, `.gitignore`, `pyproject.toml`, `config/sources_config.json` committed
-- [ ] `src/paths.py` and `src/utils/config_loader.py` committed
-- [ ] `notebooks/00_colab_bootstrap.ipynb` passes Spark 3.5.3 + Delta 3.2.1 write/read smoke test on Drive
-- [ ] Local `ruff check src` passes with 0 errors
+- [x] Public GitHub repo `opspulse-medallion-lakehouse` created (MIT license) and cloned locally
+- [x] Fresh Google Drive folder `opspulse_lakehouse` created and mounted in Colab
+- [x] `requirements.txt`, `.gitignore`, `pyproject.toml`, `config/sources_config.json` committed
+- [x] `src/paths.py` and `src/utils/config_loader.py` committed
+- [x] `notebooks/00_colab_bootstrap.ipynb` passes Spark 3.5.3 + Delta 3.2.1 write/read smoke test on Drive
+- [x] Local `ruff check src` passes with 0 errors
 
 ## Milestone 1: Hybrid Data Sources & Planted Defects (Nights 1-2 - Dec 26-27)
 - [ ] `src/ingestion/api_clients.py` fetches live Open-Meteo 2025 AU weather and Nager.Date 2025 AU holidays (+ offline cache fallback)
