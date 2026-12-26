@@ -1,0 +1,38 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local data and Lakehouse artifacts (persist on Google Drive, never in Git)
+data/
+raw/
+control/
+delta/
+gold_exports/
+spark-warehouse/
+metastore_db/
+derby.log
+*.parquet
+!tests/fixtures/**/*.parquet
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key

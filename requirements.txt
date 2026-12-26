@@ -1,0 +1,20 @@
+# Core Lakehouse Engine
+pyspark==3.5.3
+delta-spark==3.2.1
+
+# Data Quality & Fast SQL Reconciliation
+pandera==0.20.4
+duckdb==1.1.3
+
+# Analytics & Forecasting (Notebook 05)
+lightgbm==4.5.0
+scikit-learn==1.5.2
+shap==0.46.0
+
+# Synthetic Source Generation & HTTP Ingestion
+Faker==30.8.2
+requests==2.32.3
+
+# Testing & Linting
+pytest==8.3.3
+ruff==0.7.4

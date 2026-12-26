@@ -1,0 +1,24 @@
+[project]
+name = "opspulse-medallion-lakehouse"
+version = "0.1.0"
+description = "End-to-end PySpark and Delta Lake Medallion Lakehouse for OpsPulse Civil & Field Services (AU 2025)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
