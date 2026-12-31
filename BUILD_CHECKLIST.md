@@ -33,9 +33,9 @@ Track every milestone exit gate here during the mandatory 5-minute shutdown ritu
 - [x] Coalesced `gold_exports/*.parquet` written cleanly to Drive
 
 ## Milestone 5: Walk-Forward Forecasting, Anomalies & SHAP (Nights 5-6 - Dec 30 & Jan 2)
-- [ ] `src/analytics/forecasting.py` uses past-only `.shift(1)` lags and 4-week walk-forward LightGBM vs. seasonal naive baseline (WAPE/MAPE)
-- [ ] `src/analytics/anomalies.py` flags 14-day/4-week rolling cost z-score above 2.5
-- [ ] `notebooks/05_forecast_anomalies_shap.ipynb` exports `gold_forecast_and_anomalies.parquet` and SHAP driver chart
+- [x] `src/analytics/forecasting.py` uses past-only `.shift(1)` lags and 4-week walk-forward LightGBM vs. seasonal naive baseline (WAPE/MAPE)
+- [x] `src/analytics/anomalies.py` flags 14-day/4-week rolling cost z-score above 2.5
+- [x] `notebooks/05_forecast_anomalies_shap.ipynb` exports `gold_forecast_and_anomalies.parquet` and SHAP driver chart
 
 ## Milestone 6: DuckDB Reconciliation & GitHub Actions CI (Night 6 - Jan 2)
 - [ ] `src/quality/reconciliation.py` validates Bronze-to-Gold dollar conservation within 0.01%, 0 orphan FKs, and SCD2 temporal integrity
