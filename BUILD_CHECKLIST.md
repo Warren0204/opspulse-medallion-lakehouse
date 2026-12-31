@@ -38,9 +38,9 @@ Track every milestone exit gate here during the mandatory 5-minute shutdown ritu
 - [x] `notebooks/05_forecast_anomalies_shap.ipynb` exports `gold_forecast_and_anomalies.parquet` and SHAP driver chart
 
 ## Milestone 6: DuckDB Reconciliation & GitHub Actions CI (Night 6 - Jan 2)
-- [ ] `src/quality/reconciliation.py` validates Bronze-to-Gold dollar conservation within 0.01%, 0 orphan FKs, and SCD2 temporal integrity
-- [ ] Compact 2-month deterministic fixture committed to `tests/fixtures/`
-- [ ] `tests/` suite and `.github/workflows/ci.yml` pass automatically with green badge on `main`
+- [x] `src/quality/reconciliation.py` validates Bronze-to-Gold dollar conservation within 0.01%, 0 orphan FKs, and SCD2 temporal integrity
+- [x] Compact 2-month deterministic fixture committed to `tests/fixtures/`
+- [x] `tests/` suite and `.github/workflows/ci.yml` pass automatically with green badge on `main`
 
 ## Milestone 7: Power BI Semantic Model, RLS & VertiPaq (Night 7 - Jan 3)
 - [ ] `powerbi/OpsPulse_Executive.pbix` built with single-direction Star Schema, DAX KPIs, and 3 executive pages
