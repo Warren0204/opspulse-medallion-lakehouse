@@ -1,0 +1,111 @@
+name: OpsPulse CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-reconciliation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements-ci.txt"
+
+      - name: Install pure-Python CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+
+      - name: Verify zero PySpark or Delta packages installed
+        run: |
+          python -c "
+          import importlib.util
+          for pkg in ('pyspark', 'delta'):
+              assert importlib.util.find_spec(pkg) is None, f'Forbidden CI package installed: {pkg}'
+          print('Zero PySpark/Delta verified.')
+          "
+
+      - name: Lint src and tests with Ruff
+        run: ruff check src tests
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Run DuckDB SQL reconciliation on 2-month fixture
+        run: python -m src.quality.reconciliation --base-dir tests/fixtures/lakehouse_2m --report-path /tmp/reconciliation_report.json
+
+      - name: Validate notebook JSON and Python AST
+        run: |
+          python -c "
+          import ast, glob, json
+          notebooks = sorted(glob.glob('notebooks/*.ipynb'))
+          assert notebooks, 'No notebooks found'
+          for nb_path in notebooks:
+              with open(nb_path, encoding='utf-8') as f:
+                  nb = json.load(f)
+              assert nb.get('nbformat') == 4, f'{nb_path}: expected nbformat 4'
+              code_cells = [c for c in nb.get('cells', []) if c.get('cell_type') == 'code']
+              assert code_cells, f'{nb_path}: expected at least one code cell'
+              for idx, cell in enumerate(code_cells):
+                  src = ''.join(cell.get('source', []))
+                  ast.parse(src, filename=f'{nb_path}[code_cell_{idx}]')
+              print(f'[OK] {nb_path}: {len(code_cells)} code cells parsed')
+          "
+
+      - name: Run repository hygiene checks
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+
+          em_dash = '\u2014'
+          drive_prefix = '/content/' + 'drive'
+          allowed_drive_files = {'src/paths.py', 'docs/PROJECT_SPEC.md'}
+          scan_suffixes = {'.py', '.md', '.ipynb', '.yml', '.yaml', '.toml', '.txt'}
+
+          files = [Path('BUILD_CHECKLIST.md')]
+          for folder in ('src', 'tests', 'docs', 'notebooks', '.github'):
+              root = Path(folder)
+              if root.exists():
+                  files.extend(sorted(p for p in root.rglob('*') if p.is_file()))
+
+          errors = []
+          for p in files:
+              if any(part in {'__pycache__', '.pytest_cache', '.ruff_cache', 'fixtures'} for part in p.parts):
+                  continue
+              if p.suffix not in scan_suffixes:
+                  continue
+              rel = p.as_posix()
+              text = p.read_text(encoding='utf-8')
+              if em_dash in text:
+                  errors.append(f'EM_DASH found in {rel}')
+              if drive_prefix in text and rel not in allowed_drive_files:
+                  if p.suffix == '.ipynb':
+                      nb = json.loads(text)
+                      for idx, cell in enumerate(nb.get('cells', [])):
+                          src = ''.join(cell.get('source', []))
+                          if drive_prefix in src:
+                              bad_lines = [
+                                  line.strip() for line in src.splitlines()
+                                  if drive_prefix in line and 'drive.mount(' not in line
+                              ]
+                              if idx != 1 or bad_lines:
+                                  errors.append(f'DISALLOWED_DRIVE_PATH in {rel} cell {idx}: {bad_lines}')
+                  else:
+                      errors.append(f'DISALLOWED_DRIVE_PATH in {rel}')
+
+          assert not errors, 'Hygiene failures:\n' + '\n'.join(errors)
+          print('Repository hygiene check passed (0 findings).')
+          "

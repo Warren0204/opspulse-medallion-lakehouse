@@ -1,0 +1,23 @@
+# Lightweight pure-Python CI dependencies (zero PySpark, zero Delta, zero JVM)
+# Colab continues to use requirements.txt unchanged.
+
+# Data Quality & Fast SQL Reconciliation
+duckdb>=1.1.3,<3
+pandera>=0.20.4,<1
+pandas>=2.2,<3
+numpy>=1.26,<3
+pyarrow>=17.0,<28
+
+# Analytics & Forecasting (Milestone 5 pure-Python tests)
+lightgbm>=4.5.0,<5
+scikit-learn>=1.5.2,<2
+shap>=0.50,<1
+matplotlib>=3.9,<4
+
+# Synthetic Source Generation & HTTP Ingestion
+Faker>=30.8.2,<45
+requests>=2.32.3,<3
+
+# Testing & Linting
+pytest>=8.3.3,<10
+ruff>=0.7.4,<1

@@ -10,11 +10,11 @@ ENV/
 .mypy_cache/
 
 # Local data and Lakehouse artifacts (persist on Google Drive, never in Git)
-data/
-raw/
-control/
-delta/
-gold_exports/
+/data/
+/raw/
+/control/
+/delta/
+/gold_exports/
 spark-warehouse/
 metastore_db/
 derby.log

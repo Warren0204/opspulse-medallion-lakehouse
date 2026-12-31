@@ -1,0 +1,41 @@
+crew_id,crew_name,region_code,trade_specialty,hourly_rate_aud,effective_from,effective_to,is_current
+CRW-01,NSW Civil Earthworks Crew 1,NSW,Civil Earthworks,115.97,2025-01-01,2025-06-30,False
+CRW-01,NSW Civil Earthworks Crew 1,NSW,Civil Earthworks,126.94,2025-07-01,9999-12-31,True
+CRW-02,NSW Drainage & Stormwater Crew 2,NSW,Drainage & Stormwater,104.29,2025-01-01,2025-06-30,False
+CRW-02,NSW Drainage & Stormwater Crew 2,NSW,Drainage & Stormwater,113.51,2025-07-01,9999-12-31,True
+CRW-03,NSW Asphalt & Paving Crew 3,NSW,Asphalt & Paving,99.75,2025-01-01,2025-06-30,False
+CRW-03,NSW Asphalt & Paving Crew 3,NSW,Asphalt & Paving,111.47,2025-07-01,9999-12-31,True
+CRW-04,NSW Electrical Conduit Crew 4,NSW,Electrical Conduit,116.51,2025-01-01,2025-06-30,False
+CRW-04,NSW Electrical Conduit Crew 4,NSW,Electrical Conduit,128.67,2025-07-01,9999-12-31,True
+CRW-05,NSW Structural Concrete Crew 5,NSW,Structural Concrete,95.53,2025-01-01,2025-06-30,False
+CRW-05,NSW Structural Concrete Crew 5,NSW,Structural Concrete,105.96,2025-07-01,9999-12-31,True
+CRW-06,VIC Civil Earthworks Crew 1,VIC,Civil Earthworks,95.19,2025-01-01,2025-06-30,False
+CRW-06,VIC Civil Earthworks Crew 1,VIC,Civil Earthworks,104.25,2025-07-01,9999-12-31,True
+CRW-07,VIC Drainage & Stormwater Crew 2,VIC,Drainage & Stormwater,131.54,2025-01-01,2025-06-30,False
+CRW-07,VIC Drainage & Stormwater Crew 2,VIC,Drainage & Stormwater,145.43,2025-07-01,9999-12-31,True
+CRW-08,VIC Asphalt & Paving Crew 3,VIC,Asphalt & Paving,112.51,2025-01-01,2025-06-30,False
+CRW-08,VIC Asphalt & Paving Crew 3,VIC,Asphalt & Paving,124.59,2025-07-01,9999-12-31,True
+CRW-09,VIC Electrical Conduit Crew 4,VIC,Electrical Conduit,125.09,2025-01-01,2025-06-30,False
+CRW-09,VIC Electrical Conduit Crew 4,VIC,Electrical Conduit,138.98,2025-07-01,9999-12-31,True
+CRW-10,VIC Structural Concrete Crew 5,VIC,Structural Concrete,98.08,2025-01-01,2025-06-30,False
+CRW-10,VIC Structural Concrete Crew 5,VIC,Structural Concrete,106.05,2025-07-01,9999-12-31,True
+CRW-11,QLD Civil Earthworks Crew 1,QLD,Civil Earthworks,101.88,2025-01-01,2025-06-30,False
+CRW-11,QLD Civil Earthworks Crew 1,QLD,Civil Earthworks,111.12,2025-07-01,9999-12-31,True
+CRW-12,QLD Drainage & Stormwater Crew 2,QLD,Drainage & Stormwater,97.28,2025-01-01,2025-06-30,False
+CRW-12,QLD Drainage & Stormwater Crew 2,QLD,Drainage & Stormwater,108.73,2025-07-01,9999-12-31,True
+CRW-13,QLD Asphalt & Paving Crew 3,QLD,Asphalt & Paving,126.56,2025-01-01,2025-06-30,False
+CRW-13,QLD Asphalt & Paving Crew 3,QLD,Asphalt & Paving,138.28,2025-07-01,9999-12-31,True
+CRW-14,QLD Electrical Conduit Crew 4,QLD,Electrical Conduit,116.84,2025-01-01,2025-06-30,False
+CRW-14,QLD Electrical Conduit Crew 4,QLD,Electrical Conduit,128.04,2025-07-01,9999-12-31,True
+CRW-15,QLD Structural Concrete Crew 5,QLD,Structural Concrete,128.24,2025-01-01,2025-06-30,False
+CRW-15,QLD Structural Concrete Crew 5,QLD,Structural Concrete,140.85,2025-07-01,9999-12-31,True
+CRW-16,WA Civil Earthworks Crew 1,WA,Civil Earthworks,99.65,2025-01-01,2025-06-30,False
+CRW-16,WA Civil Earthworks Crew 1,WA,Civil Earthworks,108.61,2025-07-01,9999-12-31,True
+CRW-17,WA Drainage & Stormwater Crew 2,WA,Drainage & Stormwater,112.7,2025-01-01,2025-06-30,False
+CRW-17,WA Drainage & Stormwater Crew 2,WA,Drainage & Stormwater,122.9,2025-07-01,9999-12-31,True
+CRW-18,WA Asphalt & Paving Crew 3,WA,Asphalt & Paving,113.72,2025-01-01,2025-06-30,False
+CRW-18,WA Asphalt & Paving Crew 3,WA,Asphalt & Paving,126.9,2025-07-01,9999-12-31,True
+CRW-19,WA Electrical Conduit Crew 4,WA,Electrical Conduit,105.57,2025-01-01,2025-06-30,False
+CRW-19,WA Electrical Conduit Crew 4,WA,Electrical Conduit,114.94,2025-07-01,9999-12-31,True
+CRW-20,WA Structural Concrete Crew 5,WA,Structural Concrete,131.89,2025-01-01,2025-06-30,False
+CRW-20,WA Structural Concrete Crew 5,WA,Structural Concrete,145.13,2025-07-01,9999-12-31,True

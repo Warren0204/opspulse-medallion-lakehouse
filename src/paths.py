@@ -98,6 +98,10 @@ class LakehousePaths:
         return self.control / "analytics_run_audit.json"
 
     @property
+    def reconciliation_report_file(self) -> Path:
+        return self.control / "reconciliation_report.json"
+
+    @property
     def silver_quarantine_table(self) -> Path:
         return self.silver_table_path(SILVER_QUARANTINE_TABLE)
 

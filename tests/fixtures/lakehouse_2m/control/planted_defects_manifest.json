@@ -1,0 +1,115 @@
+{
+  "generated_at_utc": "2026-12-31T19:02:23Z",
+  "seed": 42,
+  "year": 2025,
+  "months_generated": [
+    6,
+    7
+  ],
+  "reference_counts": {
+    "projects": 24,
+    "crews": 20,
+    "crew_rate_history_rows": 40
+  },
+  "source_counts": {
+    "erp_job_invoices": 493,
+    "field_work_orders_api": 544,
+    "subcontractor_timesheets": 859
+  },
+  "planted_defects": {
+    "1_schema_drift": {
+      "drift_start_month": "2025-02",
+      "renamed_column": {
+        "from": "hours_worked",
+        "to": "logged_hrs"
+      },
+      "added_column": "field_notes",
+      "affected_file_count": 2,
+      "affected_row_count": 859
+    },
+    "2_api_429_and_overlap": {
+      "http_429_every_nth_page": 5,
+      "http_429_page_count": 2,
+      "http_429_pages": [
+        "2025-06/page_005.json",
+        "2025-07/page_004.json"
+      ],
+      "overlap_window_days": 7,
+      "overlap_rows_emitted": 20,
+      "late_status_updates": 0
+    },
+    "3_cross_batch_duplicates": {
+      "exact_duplicates": 3,
+      "updated_duplicates": 2,
+      "total_duplicates": 5,
+      "sample_invoice_ids": [
+        "INV-2025-10167",
+        "INV-2025-10082",
+        "INV-2025-10045",
+        "INV-2025-10182",
+        "INV-2025-10144"
+      ]
+    },
+    "4_orphan_foreign_keys": {
+      "orphan_project_ids": [
+        "PRJ-9991",
+        "PRJ-9992"
+      ],
+      "orphan_invoice_count": 4,
+      "orphan_financial_impact_aud": 71782.31,
+      "orphan_invoice_ids": [
+        "INV-2025-10241",
+        "INV-2025-10242",
+        "INV-2025-10484",
+        "INV-2025-10485"
+      ]
+    },
+    "5_domain_null_status_corruption": {
+      "null_invoice_id_count": 2,
+      "negative_invoice_subtotal_count": 2,
+      "invalid_status_value": "PENDING_X",
+      "invalid_status_count": 3,
+      "sample_work_order_ids": [
+        "WO-2025-50262",
+        "WO-2025-50263",
+        "WO-2025-50524"
+      ],
+      "negative_hours_value": -3.5,
+      "negative_hours_count": 2,
+      "impossible_hours_value": 31.0,
+      "impossible_hours_count": 2
+    },
+    "6_scd2_rate_hike_and_late_june": {
+      "rate_hike_effective_date": "2025-07-01",
+      "crews_updated": 20,
+      "min_hike_pct": 8.13,
+      "max_hike_pct": 11.77,
+      "late_june_timesheets_in_july_count": 15,
+      "late_june_timesheet_ids": [
+        "TS-2025-80845",
+        "TS-2025-80846",
+        "TS-2025-80847",
+        "TS-2025-80848",
+        "TS-2025-80849",
+        "TS-2025-80850",
+        "TS-2025-80851",
+        "TS-2025-80852",
+        "TS-2025-80853",
+        "TS-2025-80854",
+        "TS-2025-80855",
+        "TS-2025-80856",
+        "TS-2025-80857",
+        "TS-2025-80858",
+        "TS-2025-80859"
+      ]
+    }
+  },
+  "planted_cost_anomalies": [
+    {
+      "work_order_id": "WO-2025-50261",
+      "region_code": "VIC",
+      "scheduled_date": "2025-06-11",
+      "actual_cost_aud": 39607.56
+    }
+  ]
+}

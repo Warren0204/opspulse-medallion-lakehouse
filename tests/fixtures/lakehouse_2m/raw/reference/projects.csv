@@ -1,0 +1,25 @@
+project_id,project_name,region_code,city,client_sector,contract_value_aud,budget_aud,start_date,planned_end_date,status
+PRJ-1001,Sydney Transport - Angel Foreshore,NSW,Sydney,Transport,1984624.32,1514270.92,2025-01-01,2025-12-31,ACTIVE
+PRJ-1002,Sydney Water Utilities - Jeffrey Underpass,NSW,Sydney,Water Utilities,1110070.36,873387.03,2025-01-01,2025-12-31,ACTIVE
+PRJ-1003,Sydney Energy Grid - Erica Rest,NSW,Sydney,Energy Grid,2217530.91,1865395.74,2025-01-01,2025-12-31,ACTIVE
+PRJ-1004,Sydney Municipal Civil - Brittany Avenue,NSW,Sydney,Municipal Civil,2591230.96,1996368.96,2025-01-01,2025-12-31,ACTIVE
+PRJ-1005,Sydney Transport - Clayton Entrance,NSW,Sydney,Transport,1462612.37,1116815.22,2025-01-01,2025-12-31,ACTIVE
+PRJ-1006,Sydney Water Utilities - Anna Trail,NSW,Sydney,Water Utilities,974731.14,799905.93,2025-01-01,2025-12-31,ACTIVE
+PRJ-1007,Melbourne Transport - Robinson Road,VIC,Melbourne,Transport,513686.33,402658.43,2025-01-01,2025-12-31,ACTIVE
+PRJ-1008,Melbourne Water Utilities - Pacheco Alley,VIC,Melbourne,Water Utilities,2009722.65,1658810.96,2025-01-01,2025-12-31,ACTIVE
+PRJ-1009,Melbourne Energy Grid - Helen Heights,VIC,Melbourne,Energy Grid,979057.49,813314.69,2025-01-01,2025-12-31,ACTIVE
+PRJ-1010,Melbourne Municipal Civil - Moore Wade,VIC,Melbourne,Municipal Civil,2392633.1,1820267.05,2025-01-01,2025-12-31,ACTIVE
+PRJ-1011,Melbourne Transport - Garcia Laneway,VIC,Melbourne,Transport,2383966.2,2011535.2,2025-01-01,2025-12-31,ACTIVE
+PRJ-1012,Melbourne Water Utilities - Michael Highroad,VIC,Melbourne,Water Utilities,1266601.24,986248.61,2025-01-01,2025-12-31,ACTIVE
+PRJ-1013,Brisbane Transport - Roman Trunkway,QLD,Brisbane,Transport,2747311.37,2198924.24,2025-01-01,2025-12-31,ACTIVE
+PRJ-1014,Brisbane Water Utilities - Herrera Lane,QLD,Brisbane,Water Utilities,672590.02,518974.47,2025-01-01,2025-12-31,ACTIVE
+PRJ-1015,Brisbane Energy Grid - Andrea Rue,QLD,Brisbane,Energy Grid,2483986.48,2067787.4,2025-01-01,2025-12-31,ACTIVE
+PRJ-1016,Brisbane Municipal Civil - Ray Tor,QLD,Brisbane,Municipal Civil,2387107.86,2023235.79,2025-01-01,2025-12-31,ACTIVE
+PRJ-1017,Brisbane Transport - Brandon End,QLD,Brisbane,Transport,1736947.42,1522910.15,2025-01-01,2025-12-31,ACTIVE
+PRJ-1018,Brisbane Water Utilities - Galloway Entrance,QLD,Brisbane,Water Utilities,1358482.51,1122439.21,2025-01-01,2025-12-31,ACTIVE
+PRJ-1019,Perth Transport - Norman Parkway,WA,Perth,Transport,2440571.19,2035979.08,2025-01-01,2025-12-31,ACTIVE
+PRJ-1020,Perth Water Utilities - Martin Hill,WA,Perth,Water Utilities,2518096.56,2088212.8,2025-01-01,2025-12-31,ACTIVE
+PRJ-1021,Perth Energy Grid - Elizabeth Top,WA,Perth,Energy Grid,2140972.41,1638912.08,2025-01-01,2025-12-31,ACTIVE
+PRJ-1022,Perth Municipal Civil - Chelsea Crossing,WA,Perth,Municipal Civil,996955.86,792307.3,2025-01-01,2025-12-31,ACTIVE
+PRJ-1023,Perth Transport - Frank Laneway,WA,Perth,Transport,641500.74,505460.83,2025-01-01,2025-12-31,ACTIVE
+PRJ-1024,Perth Water Utilities - Mayo Siding,WA,Perth,Water Utilities,692403.43,549322.99,2025-01-01,2025-12-31,ACTIVE
