@@ -22,10 +22,10 @@ Track every milestone exit gate here during the mandatory 5-minute shutdown ritu
 - [x] Simulated HTTP 429 retries and recoveries logged in `control/pipeline_run_audit`
 
 ## Milestone 3: Data Contracts, Quarantine DLQ & Idempotent Silver MERGE (Nights 3-4 - Dec 28-29)
-- [ ] `src/quality/contracts.py` normalizes Month 2 schema drift (`logged_hrs` -> `hours_worked`) and runs Pandera `lazy=True`
-- [ ] `src/transformations/silver_merge.py` deduplicates, runs Delta `MERGE INTO`, and routes invalid/orphan rows to `silver_quarantine`
-- [ ] `notebooks/03_silver_quarantine_merge.ipynb` 7-day overlap double-run proves `delta_rows == 0` in Silver and Quarantine
-- [ ] `silver_quarantine` counts match `control/planted_defects_manifest.json` 100%
+- [x] `src/quality/contracts.py` normalizes Month 2 schema drift (`logged_hrs` -> `hours_worked`) and runs Pandera `lazy=True`
+- [x] `src/transformations/silver_merge.py` deduplicates, runs Delta `MERGE INTO`, and routes invalid/orphan rows to `silver_quarantine`
+- [x] `notebooks/03_silver_quarantine_merge.ipynb` 7-day overlap double-run proves `delta_rows == 0` in Silver and Quarantine
+- [x] `silver_quarantine` counts match `control/planted_defects_manifest.json` 100%
 
 ## Milestone 4: Gold Star Schema, SCD Type 2 & Parquet Exports (Nights 4-5 - Dec 29-30)
 - [ ] `src/transformations/gold_star_schema.py` builds `dim_date`, `dim_region`, `dim_project`, `dim_crew_scd2`, `fact_job_financials`, `fact_field_timesheets`
