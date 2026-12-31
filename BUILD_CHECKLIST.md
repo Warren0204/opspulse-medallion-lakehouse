@@ -12,8 +12,8 @@ Track every milestone exit gate here during the mandatory 5-minute shutdown ritu
 
 ## Milestone 1: Hybrid Data Sources & Planted Defects (Nights 1-2 - Dec 26-27)
 - [x] `src/ingestion/api_clients.py` fetches live Open-Meteo 2025 AU weather and Nager.Date 2025 AU holidays (+ offline cache fallback)
-- [ ] `src/ingestion/data_generator.py` generates deterministic 12-month sources (Seed 42, AUD + 10% GST) with all 6 planted defects
-- [ ] `notebooks/01_source_generation_and_apis.ipynb` completes and writes `control/planted_defects_manifest.json`
+- [x] `src/ingestion/data_generator.py` generates deterministic 12-month sources (Seed 42, AUD + 10% GST) with all 6 planted defects
+- [x] `notebooks/01_source_generation_and_apis.ipynb` completes and writes `control/planted_defects_manifest.json`
 
 ## Milestone 2: Metadata-Driven Bronze Lakehouse (Night 2 - Dec 27)
 - [ ] `src/utils/audit.py` and `src/ingestion/bronze_loader.py` implemented
