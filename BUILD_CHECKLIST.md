@@ -16,10 +16,10 @@ Track every milestone exit gate here during the mandatory 5-minute shutdown ritu
 - [x] `notebooks/01_source_generation_and_apis.ipynb` completes and writes `control/planted_defects_manifest.json`
 
 ## Milestone 2: Metadata-Driven Bronze Lakehouse (Night 2 - Dec 27)
-- [ ] `src/utils/audit.py` and `src/ingestion/bronze_loader.py` implemented
-- [ ] `notebooks/02_bronze_ingestion.ipynb` populates all 5 immutable Bronze Delta tables on Drive
-- [ ] `control/watermarks.json` updated with SHA-256 hashes and watermarks
-- [ ] Simulated HTTP 429 retries and recoveries logged in `control/pipeline_run_audit`
+- [x] `src/utils/audit.py` and `src/ingestion/bronze_loader.py` implemented
+- [x] `notebooks/02_bronze_ingestion.ipynb` populates all 5 immutable Bronze Delta tables on Drive
+- [x] `control/watermarks.json` updated with SHA-256 hashes and watermarks
+- [x] Simulated HTTP 429 retries and recoveries logged in `control/pipeline_run_audit`
 
 ## Milestone 3: Data Contracts, Quarantine DLQ & Idempotent Silver MERGE (Nights 3-4 - Dec 28-29)
 - [ ] `src/quality/contracts.py` normalizes Month 2 schema drift (`logged_hrs` -> `hours_worked`) and runs Pandera `lazy=True`
