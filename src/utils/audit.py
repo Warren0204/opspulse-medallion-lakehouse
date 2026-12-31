@@ -29,6 +29,14 @@ AUDIT_RECORD_FIELDS = (
     "error_message",
 )
 
+SILVER_AUDIT_FIELDS = (
+    "rows_read",
+    "rows_deduplicated",
+    "rows_valid",
+    "rows_quarantined",
+    "rows_merged",
+)
+
 
 def _normalize_rel_path(relative_path: str) -> str:
     """Normalize a relative file path to POSIX forward slashes."""
@@ -192,6 +200,42 @@ def build_audit_record(
     }
 
 
+def build_silver_audit_record(
+    run_id: str,
+    source_name: str,
+    status: str,
+    rows_read: int,
+    rows_deduplicated: int,
+    rows_valid: int,
+    rows_quarantined: int,
+    rows_merged: int,
+    started_at_utc: str | None = None,
+    finished_at_utc: str | None = None,
+    error_message: str | None = None,
+) -> dict[str, Any]:
+    """Build a standardized Silver pipeline audit record compatible with Bronze schema."""
+    record = build_audit_record(
+        run_id=run_id,
+        stage="silver",
+        source_name=source_name,
+        status=status,
+        files_processed=0,
+        files_skipped=0,
+        rows_ingested=int(rows_merged),
+        http_429_retries=0,
+        http_429_recoveries=0,
+        started_at_utc=started_at_utc,
+        finished_at_utc=finished_at_utc,
+        error_message=error_message,
+    )
+    record["rows_read"] = int(rows_read)
+    record["rows_deduplicated"] = int(rows_deduplicated)
+    record["rows_valid"] = int(rows_valid)
+    record["rows_quarantined"] = int(rows_quarantined)
+    record["rows_merged"] = int(rows_merged)
+    return record
+
+
 def serialize_audit_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Validate and normalize audit records into canonical field order."""
     int_fields = {
@@ -215,6 +259,10 @@ def serialize_audit_records(records: list[dict[str, Any]]) -> list[dict[str, Any
                 normalized[field] = None if value is None else str(value)
             else:
                 normalized[field] = str(value)
+        for field in SILVER_AUDIT_FIELDS:
+            if field in record:
+                value = record[field]
+                normalized[field] = None if value is None else int(value)
         serialized.append(normalized)
     return serialized
 
@@ -231,24 +279,37 @@ def write_audit_records(
 
     from pyspark.sql.types import LongType, StringType, StructField, StructType
 
-    schema = StructType(
-        [
-            StructField("run_id", StringType(), False),
-            StructField("stage", StringType(), False),
-            StructField("source_name", StringType(), False),
-            StructField("status", StringType(), False),
-            StructField("files_processed", LongType(), False),
-            StructField("files_skipped", LongType(), False),
-            StructField("rows_ingested", LongType(), False),
-            StructField("http_429_retries", LongType(), False),
-            StructField("http_429_recoveries", LongType(), False),
-            StructField("started_at_utc", StringType(), False),
-            StructField("finished_at_utc", StringType(), False),
-            StructField("error_message", StringType(), True),
-        ]
-    )
+    fields = [
+        StructField("run_id", StringType(), False),
+        StructField("stage", StringType(), False),
+        StructField("source_name", StringType(), False),
+        StructField("status", StringType(), False),
+        StructField("files_processed", LongType(), False),
+        StructField("files_skipped", LongType(), False),
+        StructField("rows_ingested", LongType(), False),
+        StructField("http_429_retries", LongType(), False),
+        StructField("http_429_recoveries", LongType(), False),
+        StructField("started_at_utc", StringType(), False),
+        StructField("finished_at_utc", StringType(), False),
+        StructField("error_message", StringType(), True),
+    ]
 
-    df = spark.createDataFrame(serialized, schema=schema)
+    has_silver_fields = any(
+        any(field in rec for field in SILVER_AUDIT_FIELDS) for rec in serialized
+    )
+    rows_to_write = serialized
+    if has_silver_fields:
+        fields.extend(StructField(field, LongType(), True) for field in SILVER_AUDIT_FIELDS)
+        rows_to_write = [
+            {
+                **rec,
+                **{field: rec.get(field) for field in SILVER_AUDIT_FIELDS},
+            }
+            for rec in serialized
+        ]
+
+    schema = StructType(fields)
+    df = spark.createDataFrame(rows_to_write, schema=schema)
     (
         df.write.format("delta")
         .mode("append")

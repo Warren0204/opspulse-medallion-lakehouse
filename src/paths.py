@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_DRIVE_ROOT = "/content/drive/MyDrive/opspulse_lakehouse"
+SILVER_QUARANTINE_TABLE = "silver_quarantine"
 
 
 @dataclass(frozen=True)
@@ -87,6 +88,10 @@ class LakehousePaths:
     @property
     def pipeline_audit_table(self) -> Path:
         return self.control / "pipeline_run_audit"
+
+    @property
+    def silver_quarantine_table(self) -> Path:
+        return self.silver_table_path(SILVER_QUARANTINE_TABLE)
 
 
 def get_paths(
