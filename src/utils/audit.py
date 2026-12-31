@@ -236,6 +236,33 @@ def build_silver_audit_record(
     return record
 
 
+def build_gold_audit_record(
+    run_id: str,
+    table_name: str,
+    status: str,
+    rows_written: int,
+    files_exported: int = 0,
+    started_at_utc: str | None = None,
+    finished_at_utc: str | None = None,
+    error_message: str | None = None,
+) -> dict[str, Any]:
+    """Build a standardized Gold pipeline audit record compatible with Bronze/Silver schema."""
+    return build_audit_record(
+        run_id=run_id,
+        stage="gold",
+        source_name=table_name,
+        status=status,
+        files_processed=int(files_exported),
+        files_skipped=0,
+        rows_ingested=int(rows_written),
+        http_429_retries=0,
+        http_429_recoveries=0,
+        started_at_utc=started_at_utc,
+        finished_at_utc=finished_at_utc,
+        error_message=error_message,
+    )
+
+
 def serialize_audit_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Validate and normalize audit records into canonical field order."""
     int_fields = {
