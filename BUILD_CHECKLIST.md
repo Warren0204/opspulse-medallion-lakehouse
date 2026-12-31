@@ -28,9 +28,9 @@ Track every milestone exit gate here during the mandatory 5-minute shutdown ritu
 - [x] `silver_quarantine` counts match `control/planted_defects_manifest.json` 100%
 
 ## Milestone 4: Gold Star Schema, SCD Type 2 & Parquet Exports (Nights 4-5 - Dec 29-30)
-- [ ] `src/transformations/gold_star_schema.py` builds `dim_date`, `dim_region`, `dim_project`, `dim_crew_scd2`, `fact_job_financials`, `fact_field_timesheets`
-- [ ] `notebooks/04_gold_star_schema_scd2.ipynb` verifies late-arriving June timesheets join to pre-July crew rates
-- [ ] Coalesced `gold_exports/*.parquet` written cleanly to Drive
+- [x] `src/transformations/gold_star_schema.py` builds `dim_date`, `dim_region`, `dim_project`, `dim_crew_scd2`, `fact_job_financials`, `fact_field_timesheets`
+- [x] `notebooks/04_gold_star_schema_scd2.ipynb` verifies late-arriving June timesheets join to pre-July crew rates
+- [x] Coalesced `gold_exports/*.parquet` written cleanly to Drive
 
 ## Milestone 5: Walk-Forward Forecasting, Anomalies & SHAP (Nights 5-6 - Dec 30 & Jan 2)
 - [ ] `src/analytics/forecasting.py` uses past-only `.shift(1)` lags and 4-week walk-forward LightGBM vs. seasonal naive baseline (WAPE/MAPE)
