@@ -111,7 +111,7 @@
       "enabled": true,
       "format": "csv",
       "raw_subdir": "erp_job_invoices",
-      "file_pattern": "erp_job_invoices_*.csv",
+      "file_pattern": "invoices_*.csv",
       "bronze_table": "bronze_erp_job_invoices",
       "silver_table": "silver_erp_job_invoices",
       "primary_keys": [
@@ -126,7 +126,7 @@
       "enabled": true,
       "format": "json_pages",
       "raw_subdir": "field_work_orders_api",
-      "file_pattern": "work_orders_*.json",
+      "file_pattern": "**/page_*.json",
       "bronze_table": "bronze_field_work_orders",
       "silver_table": "silver_field_work_orders",
       "primary_keys": [
@@ -141,7 +141,7 @@
       "enabled": true,
       "format": "csv",
       "raw_subdir": "subcontractor_timesheets",
-      "file_pattern": "subcontractor_timesheets_*.csv",
+      "file_pattern": "timesheets_*.csv",
       "bronze_table": "bronze_subcontractor_timesheets",
       "silver_table": "silver_subcontractor_timesheets",
       "primary_keys": [
