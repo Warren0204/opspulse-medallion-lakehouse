@@ -77,6 +77,10 @@ class LakehousePaths:
         """Return coalesced Parquet export path for Power BI consumption."""
         return self.gold_exports / f"{table_name}.parquet"
 
+    def gold_artifact_path(self, filename: str) -> Path:
+        """Return artifact file path under gold_exports (e.g., charts)."""
+        return self.gold_exports / filename
+
     @property
     def watermarks_file(self) -> Path:
         return self.control / "watermarks.json"
@@ -88,6 +92,10 @@ class LakehousePaths:
     @property
     def pipeline_audit_table(self) -> Path:
         return self.control / "pipeline_run_audit"
+
+    @property
+    def analytics_audit_file(self) -> Path:
+        return self.control / "analytics_run_audit.json"
 
     @property
     def silver_quarantine_table(self) -> Path:

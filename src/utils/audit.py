@@ -84,12 +84,10 @@ def load_watermarks(watermarks_path: Path) -> dict[str, Any]:
     return data
 
 
-def save_watermarks(watermarks_path: Path, watermarks: dict[str, Any]) -> None:
-    """Atomically write control/watermarks.json via temp file and os.replace."""
-    path = Path(watermarks_path)
+def write_json_atomic(file_path: Path, payload: Any) -> Path:
+    """Atomically write JSON via sibling temp file and os.replace."""
+    path = Path(file_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    watermarks["updated_at_utc"] = utc_now_iso()
-
     tmp_path: Path | None = None
     try:
         with tempfile.NamedTemporaryFile(
@@ -102,7 +100,7 @@ def save_watermarks(watermarks_path: Path, watermarks: dict[str, Any]) -> None:
             delete=False,
         ) as tmp_file:
             tmp_path = Path(tmp_file.name)
-            json.dump(watermarks, tmp_file, indent=2)
+            json.dump(payload, tmp_file, indent=2)
             tmp_file.write("\n")
             tmp_file.flush()
             try:
@@ -112,9 +110,16 @@ def save_watermarks(watermarks_path: Path, watermarks: dict[str, Any]) -> None:
                 pass
         os.replace(tmp_path, path)
         tmp_path = None
+        return path
     finally:
         if tmp_path is not None and tmp_path.exists():
             tmp_path.unlink()
+
+
+def save_watermarks(watermarks_path: Path, watermarks: dict[str, Any]) -> None:
+    """Atomically write control/watermarks.json via temp file and os.replace."""
+    watermarks["updated_at_utc"] = utc_now_iso()
+    write_json_atomic(watermarks_path, watermarks)
 
 
 def is_file_ingested(
@@ -251,6 +256,33 @@ def build_gold_audit_record(
         run_id=run_id,
         stage="gold",
         source_name=table_name,
+        status=status,
+        files_processed=int(files_exported),
+        files_skipped=0,
+        rows_ingested=int(rows_written),
+        http_429_retries=0,
+        http_429_recoveries=0,
+        started_at_utc=started_at_utc,
+        finished_at_utc=finished_at_utc,
+        error_message=error_message,
+    )
+
+
+def build_analytics_audit_record(
+    run_id: str,
+    source_name: str,
+    status: str,
+    rows_written: int,
+    files_exported: int = 0,
+    started_at_utc: str | None = None,
+    finished_at_utc: str | None = None,
+    error_message: str | None = None,
+) -> dict[str, Any]:
+    """Build a standardized Analytics audit record compatible with AUDIT_RECORD_FIELDS."""
+    return build_audit_record(
+        run_id=run_id,
+        stage="analytics",
+        source_name=source_name,
         status=status,
         files_processed=int(files_exported),
         files_skipped=0,
